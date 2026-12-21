@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-15",
+  "updatedAt": "2026-12-05",
   "year": 2026,
   "players": [
     {
@@ -7,9 +7,9 @@
       "name": "Arthur Castro",
       "avatar": null,
       "stats": {
-        "eventsAttended": 6,
-        "wins": 15,
-        "draws": 0,
+        "eventsAttended": 7,
+        "wins": 17,
+        "draws": 1,
         "losses": 3
       }
     },
@@ -18,10 +18,10 @@
       "name": "Guilherme Costa",
       "avatar": null,
       "stats": {
-        "eventsAttended": 11,
-        "wins": 26,
+        "eventsAttended": 12,
+        "wins": 27,
         "draws": 0,
-        "losses": 7
+        "losses": 9
       }
     },
     {
@@ -40,10 +40,10 @@
       "name": "Claudio Bonfim",
       "avatar": null,
       "stats": {
-        "eventsAttended": 9,
-        "wins": 19,
+        "eventsAttended": 10,
+        "wins": 21,
         "draws": 0,
-        "losses": 8
+        "losses": 9
       }
     },
     {
@@ -62,10 +62,10 @@
       "name": "Raphael Souza",
       "avatar": null,
       "stats": {
-        "eventsAttended": 5,
-        "wins": 10,
+        "eventsAttended": 6,
+        "wins": 11,
         "draws": 0,
-        "losses": 5
+        "losses": 7
       }
     },
     {
@@ -73,8 +73,8 @@
       "name": "Ezequiel Tizio",
       "avatar": null,
       "stats": {
-        "eventsAttended": 8,
-        "wins": 11,
+        "eventsAttended": 9,
+        "wins": 14,
         "draws": 0,
         "losses": 13
       }
@@ -95,10 +95,10 @@
       "name": "Leandro Castro",
       "avatar": null,
       "stats": {
-        "eventsAttended": 9,
-        "wins": 14,
+        "eventsAttended": 10,
+        "wins": 16,
         "draws": 0,
-        "losses": 13
+        "losses": 14
       }
     },
     {
@@ -117,10 +117,10 @@
       "name": "Felipe Amalfi",
       "avatar": null,
       "stats": {
-        "eventsAttended": 10,
-        "wins": 13,
+        "eventsAttended": 11,
+        "wins": 14,
         "draws": 0,
-        "losses": 17
+        "losses": 18
       }
     },
     {
@@ -128,10 +128,10 @@
       "name": "Paulo Barbarini",
       "avatar": null,
       "stats": {
-        "eventsAttended": 8,
-        "wins": 9,
+        "eventsAttended": 9,
+        "wins": 10,
         "draws": 0,
-        "losses": 15
+        "losses": 17
       }
     },
     {
@@ -304,10 +304,10 @@
       "name": "Gustavo Tolentino",
       "avatar": null,
       "stats": {
-        "eventsAttended": 3,
-        "wins": 4,
+        "eventsAttended": 4,
+        "wins": 5,
         "draws": 0,
-        "losses": 5
+        "losses": 7
       }
     },
     {
@@ -403,10 +403,87 @@
       "name": "Sergio",
       "avatar": null,
       "stats": {
+        "eventsAttended": 2,
+        "wins": 4,
+        "draws": 1,
+        "losses": 1
+      }
+    },
+    {
+      "id": "marco-nogueira",
+      "name": "Marco Nogueira",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 2
+      }
+    },
+    {
+      "id": "caue",
+      "name": "Cauê",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 0,
+        "draws": 0,
+        "losses": 3
+      }
+    },
+    {
+      "id": "munir",
+      "name": "Munir",
+      "avatar": null,
+      "stats": {
         "eventsAttended": 1,
         "wins": 2,
         "draws": 0,
         "losses": 1
+      }
+    },
+    {
+      "id": "christian-marcondes",
+      "name": "Christian Marcondes",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1
+      }
+    },
+    {
+      "id": "teodoro",
+      "name": "Teodoro",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 2
+      }
+    },
+    {
+      "id": "joao-cervino",
+      "name": "João Cervino",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 2,
+        "draws": 1,
+        "losses": 0
+      }
+    },
+    {
+      "id": "mardu-lucio",
+      "name": "Mardu lucio",
+      "avatar": null,
+      "stats": {
+        "eventsAttended": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 2
       }
     }
   ]

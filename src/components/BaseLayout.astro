@@ -43,6 +43,9 @@ const structuredData = {
     logo: { "@type": "ImageObject", url: new URL("/favicon.svg", site).href },
   },
 };
+// Written unescaped into a <script> tag, so "<" must not appear: a title taken from the data
+// files could otherwise close the tag. \u003c reads back as "<" in JSON.
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -80,7 +83,7 @@ const structuredData = {
     <meta name="twitter:site" content="@commander2x2" />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" is:inline set:html={structuredDataJson} />
   </head>
   <body class="min-h-screen bg-base-100 text-base-content">
     <TopBanner />

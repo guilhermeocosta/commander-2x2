@@ -14,7 +14,9 @@ const lastmod: Record<string, string> = {
 
 // The glob covers the top-level pages; past seasons are generated from the ranking data.
 const pastSeasonRoutes = getPastSeasons(leaderboardData).map((s) => `/hall-da-fama/${s.id}`);
-for (const route of pastSeasonRoutes) lastmod[route] = leaderboardData.updatedAt;
+// They show the ranking and the champions: the later of the two dates.
+const pastSeasonLastmod = [leaderboardData.updatedAt, championsData.updatedAt].sort().at(-1)!;
+for (const route of pastSeasonRoutes) lastmod[route] = pastSeasonLastmod;
 
 const routes = Object.keys(import.meta.glob("./*.astro"))
   .map((file) => file.replace(/^\.\//, "/").replace(/\.astro$/, ""))

@@ -1,0 +1,74 @@
+---
+// The final ranking of a past season, kept as history (e.g. /hall-da-fama/2026).
+import { Crown } from "@lucide/astro";
+import BaseLayout from "../../components/BaseLayout.astro";
+import LeaderboardPodium from "../../components/LeaderboardPodium.astro";
+import LeaderboardTable from "../../components/LeaderboardTable.astro";
+import { championsData, leaderboardData } from "../../data";
+import { getPastSeasons, rankPlayers, type Season } from "../../schemas/leaderboard";
+import { formatDate } from "../../utils/date";
+
+export function getStaticPaths() {
+  return getPastSeasons(leaderboardData).map((season) => ({
+    params: { season: season.id },
+    props: { season },
+  }));
+}
+
+interface Props {
+  season: Season;
+}
+
+const { season } = Astro.props;
+const edition = championsData.editions.find((entry) => entry.season === season.id);
+const rankedPlayers = rankPlayers(season.players);
+const podium = rankedPlayers.slice(0, 4);
+const rest = rankedPlayers.slice(4);
+---
+
+<BaseLayout
+  title={`Hall da Fama ${season.name}`}
+  description={`Ranking final da temporada ${season.name} do Hall da Fama de Commander 2x2.`}
+  keywords="Commander 2x2, ranking, hall da fama, histórico, temporada, Magic: the Gathering"
+>
+  <main class="container mx-auto px-4 py-16">
+    <div class="prose prose-base lg:prose-lg mx-auto">
+      <div class="text-center mb-8">
+        <h1 style="margin-bottom: 0;">Hall da Fama {season.name}</h1>
+        <p class="text-sm text-base-content/60">
+          Temporada encerrada, de {formatDate(season.startDate)} a {formatDate(season.endDate)}
+        </p>
+        <p><a href="/hall-da-fama">Ver a temporada atual</a></p>
+      </div>
+
+      {
+        edition && (
+          <div class="alert not-prose mb-12">
+            <Crown class="shrink-0 size-6 text-primary" aria-hidden="true" />
+            <span>
+              <strong>Campeões:</strong>{" "}
+              {edition.champions.map((champion) => champion.name).join(" e ")}.{" "}
+              <a href="/campeoes" class="link">
+                Ver a final
+              </a>
+            </span>
+          </div>
+        )
+      }
+
+      <section class="mb-12">
+        <h2>Top 4 do ranking</h2>
+        <LeaderboardPodium players={podium} />
+      </section>
+
+      {
+        rest.length > 0 && (
+          <section>
+            <h2>Ranking Completo</h2>
+            <LeaderboardTable players={rest} />
+          </section>
+        )
+      }
+    </div>
+  </main>
+</BaseLayout>

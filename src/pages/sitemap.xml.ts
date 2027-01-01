@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { banlistData, championsData, decksData, eventsData, leaderboardData } from "../data";
+import { getPastSeasons } from "../schemas/leaderboard";
 
 // Every .astro page becomes a sitemap entry automatically. Pages backed by a
 // data file also get its `updatedAt` as `lastmod`.
@@ -11,10 +12,15 @@ const lastmod: Record<string, string> = {
   "/decks": decksData.updatedAt,
 };
 
+// The glob covers the top-level pages; past seasons are generated from the ranking data.
+const pastSeasonRoutes = getPastSeasons(leaderboardData).map((s) => `/hall-da-fama/${s.id}`);
+for (const route of pastSeasonRoutes) lastmod[route] = leaderboardData.updatedAt;
+
 const routes = Object.keys(import.meta.glob("./*.astro"))
   .map((file) => file.replace(/^\.\//, "/").replace(/\.astro$/, ""))
   .filter((route) => route !== "/404")
   .map((route) => (route === "/index" ? "/" : route))
+  .concat(pastSeasonRoutes)
   .sort();
 
 export const GET: APIRoute = ({ site }) => {

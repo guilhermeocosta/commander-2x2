@@ -12,10 +12,8 @@ export interface Props {
 const { pot, entries, potPerEntry }: Props = Astro.props;
 
 const split = [
-  { label: "Campeão (1º)", share: POT_SHARES.champion },
-  { label: "Campeão (2º)", share: POT_SHARES.champion },
-  { label: "3º lugar", share: POT_SHARES.third },
-  { label: "4º lugar", share: POT_SHARES.fourth },
+  { label: "Cada campeão (2)", share: POT_SHARES.champion },
+  { label: "Cada outro finalista (2)", share: POT_SHARES.finalist },
   { label: "Brindes da meta e sorteio", share: POT_SHARES.prizes },
 ];
 ---
@@ -23,8 +21,8 @@ const split = [
 <div class="not-prose">
   <div class="card bg-base-200 shadow-xl">
     <div class="card-body">
-      <h3 class="card-title text-primary gap-2">
-        <PiggyBank size={24} />
+      <h3 class="card-title gap-2">
+        <PiggyBank size={24} class="text-primary" />
         Pote do semestre
       </h3>
 
@@ -36,7 +34,7 @@ const split = [
       <div class="stats bg-base-100 shadow my-4">
         <div class="stat place-items-center">
           <div class="stat-title">Acumulado até agora</div>
-          <div class="stat-value text-primary">{formatCurrency(pot)}</div>
+          <div class="stat-value">{formatCurrency(pot)}</div>
           <div class="stat-desc">
             {`${entries} ${entries === 1 ? "inscrição" : "inscrições"} no semestre`}
           </div>

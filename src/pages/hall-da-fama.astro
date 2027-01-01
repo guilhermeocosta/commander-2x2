@@ -9,7 +9,13 @@ import AccordionFAQ from "../components/AccordionFAQ.astro";
 import PrizePool from "../components/PrizePool.astro";
 import { Info } from "@lucide/astro";
 import { currentSeason, eventsData, leaderboardData } from "../data";
-import { calculatePot, countEntries, POT_SHARES, rankPlayers } from "../schemas/leaderboard";
+import {
+  calculatePot,
+  countEntries,
+  getPastSeasons,
+  POT_SHARES,
+  rankPlayers,
+} from "../schemas/leaderboard";
 import { formatCurrency } from "../utils/currency";
 import { findSeasonFinal, splitEvents } from "../schemas/event";
 
@@ -52,7 +58,7 @@ const hallFaqItems = [
   {
     question: "Quem é o campeão?",
     answer:
-      "Os campeões são os dois finalistas com mais vitórias na final (1º e 2º lugar), não quem termina em 1º no ranking: o ranking só define quem se classifica. Empates em vitórias na final são decididos pela posição no ranking.",
+      "Os campeões são os dois finalistas com mais vitórias na final, não quem termina em 1º no ranking: o ranking só define quem se classifica. Empates em vitórias na final são decididos pela posição no ranking.",
   },
   {
     question: "E se um classificado faltar à final?",
@@ -68,7 +74,7 @@ const hallFaqItems = [
         },
         {
           question: "Como o pote é dividido?",
-          answer: `${POT_SHARES.champion}% para cada um dos dois campeões, ${POT_SHARES.third}% para o 3º lugar, ${POT_SHARES.fourth}% para o 4º lugar e ${POT_SHARES.prizes}% para os brindes da meta e o sorteio.`,
+          answer: `${POT_SHARES.champion}% para cada um dos dois campeões, ${POT_SHARES.finalist}% para cada um dos outros dois finalistas e ${POT_SHARES.prizes}% para os brindes da meta e o sorteio.`,
         },
         {
           question: "O que é a meta de pontos?",
@@ -83,11 +89,12 @@ const hallFaqItems = [
   {
     question: "Onde vejo os campeões das temporadas passadas?",
     answer:
-      "Na página Campeões, que guarda os campeões, o Top 4, quem bateu a meta e os comandantes usados na final de cada temporada.",
+      "Na página Campeões, que guarda os campeões, os outros finalistas, quem bateu a meta e os comandantes usados na final de cada temporada. O ranking final de cada temporada também continua no site.",
   },
 ];
 
 const nextEvent = splitEvents(eventsData.events).upcoming[0];
+const pastSeasons = getPastSeasons(leaderboardData);
 ---
 
 <BaseLayout
@@ -182,6 +189,21 @@ const nextEvent = splitEvents(eventsData.events).upcoming[0];
               entries={countEntries(currentSeason.players)}
               potPerEntry={currentSeason.potPerEntry}
             />
+          </section>
+        )
+      }
+
+      {
+        pastSeasons.length > 0 && (
+          <section class="mt-12">
+            <h2>Temporadas anteriores</h2>
+            <ul>
+              {pastSeasons.map((season) => (
+                <li>
+                  <a href={`/hall-da-fama/${season.id}`}>Ranking final de {season.name}</a>
+                </li>
+              ))}
+            </ul>
           </section>
         )
       }

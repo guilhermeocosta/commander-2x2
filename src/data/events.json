@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-11-08",
+  "updatedAt": "2027-01-01",
   "events": [
     {
+      "title": "Regular Commander 2x2",
+      "date": "2027-01-16",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular"
+    },
+    {
       "title": "Regular Commander 2x2 + Final do Hall da Fama 2026",
-      "date": "2026-12-12",
+      "date": "2026-12-05",
       "time": "14:00",
       "location": "Medieval Cards - São Paulo",
       "format": "3 rodadas fixas + final do Hall",

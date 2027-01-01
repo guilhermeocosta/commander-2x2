@@ -119,20 +119,24 @@ After the final, add one edition (order doesn't matter):
   "season": "2027-1",
   "name": "2027 · 1º semestre",
   "finalDate": "2027-06-12",
-  "finalists": [
-    { "place": 1, "name": "Firstname Lastname", "commanders": ["Commander Name"] },
-    { "place": 2, "name": "…", "commanders": ["Partner One", "Partner Two"] },
-    { "place": 3, "name": "…", "commanders": ["…"] },
-    { "place": 4, "name": "…", "commanders": ["…"] }
+  "champions": [
+    { "name": "Firstname Lastname", "commanders": ["Commander Name"] },
+    { "name": "…", "commanders": ["Partner One", "Partner Two"] }
+  ],
+  "otherFinalists": [
+    { "name": "…", "commanders": ["…"] },
+    { "name": "…", "commanders": ["…"] }
   ],
   "goalReached": ["Firstname Lastname"]
 }
 ```
 
 - `season` must be the `id` of a season in `leaderboard.json`, or the build fails.
-- `place` 1 and 2 are the champions: the two with most wins in the final, ties broken by the ranking.
+- `champions` are the two players with most wins in the final, ties broken by the ranking. The final has no 1st to 4th placing, so neither list has an order that matters.
+- `otherFinalists` is the rest of the Top 4 who played.
 - `commanders` is what each finalist played in the final.
 - `goalReached` lists who reached the season's `goalPoints`. Use `[]` if nobody did.
+- Final matches don't count for the ranking.
 - Bump `updatedAt`.
 
 ### Start a new season: `src/data/leaderboard.json`
@@ -152,7 +156,7 @@ After the final, add one edition (order doesn't matter):
    ```
 
 2. Set `currentSeason` to the new `id` and bump `updatedAt`.
-3. Keep the old season in the file. Its ranking is the record of who qualified.
+3. Keep the old season in the file. It moves to `/hall-da-fama/<id>`, the record of its final ranking.
 
 `/hall-da-fama` shows an empty state until the first event of the season is added.
 

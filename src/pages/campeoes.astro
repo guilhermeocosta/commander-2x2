@@ -1,16 +1,14 @@
 ---
 import { Crown, Gift, Info } from "@lucide/astro";
 import BaseLayout from "../components/BaseLayout.astro";
-import { championsData } from "../data";
+import { championsData, leaderboardData } from "../data";
+import { getPastSeasons } from "../schemas/leaderboard";
 import { formatDate } from "../utils/date";
 
 // Newest season first.
-const editions = championsData.editions
-  .toSorted((a, b) => b.finalDate.localeCompare(a.finalDate))
-  .map((edition) => ({
-    ...edition,
-    finalists: edition.finalists.toSorted((a, b) => a.place - b.place),
-  }));
+const editions = championsData.editions.toSorted((a, b) => b.finalDate.localeCompare(a.finalDate));
+// Seasons that have a final ranking page.
+const pastSeasonIds = new Set(getPastSeasons(leaderboardData).map((season) => season.id));
 ---
 
 <BaseLayout
@@ -25,8 +23,8 @@ const editions = championsData.editions
         <p class="text-lg text-base-content/80">
           O Hall permanente guarda o resultado de cada temporada do <a href="/hall-da-fama"
             >Hall da Fama</a
-          >: os dois campeões, o Top 4 da final com os comandantes usados e quem bateu a meta de
-          pontos.
+          >: os dois campeões, os outros finalistas, os comandantes usados na final e quem bateu a
+          meta de pontos.
         </p>
       </div>
 
@@ -43,47 +41,54 @@ const editions = championsData.editions
           editions.map((edition) => (
             <section class="mb-12">
               <h2>Hall da Fama {edition.name}</h2>
-              <p class="text-sm text-base-content/60">Final em {formatDate(edition.finalDate)}</p>
+              <p class="text-sm text-base-content/60">
+                Final em {formatDate(edition.finalDate)}
+                {pastSeasonIds.has(edition.season) && (
+                  <>
+                    {" · "}
+                    <a href={`/hall-da-fama/${edition.season}`}>Ranking da temporada</a>
+                  </>
+                )}
+              </p>
 
               <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                {edition.finalists
-                  .filter((finalist) => finalist.place <= 2)
-                  .map((champion) => (
-                    <div class="card bg-gradient-to-br from-orange-200 to-orange-100 border-2 border-orange-500 shadow-xl">
-                      <div class="card-body p-4">
-                        <div class="flex items-center gap-2 text-orange-700">
-                          <Crown size={20} aria-hidden="true" />
-                          <span class="text-sm font-semibold">Campeão · {champion.place}º</span>
-                        </div>
-                        <h3 class="card-title text-base-content">{champion.name}</h3>
-                        <p class="text-sm text-base-content/70">
-                          {champion.commanders.join(" + ")}
-                        </p>
+                {edition.champions.map((champion) => (
+                  <div class="card bg-gradient-to-br from-orange-200 to-orange-100 border-2 border-orange-500 shadow-xl">
+                    <div class="card-body p-4">
+                      <div class="flex items-center gap-2 text-orange-800">
+                        <Crown size={20} aria-hidden="true" />
+                        <span class="text-sm font-semibold">Campeão</span>
                       </div>
+                      <h3 class="card-title text-base-content">{champion.name}</h3>
+                      <p class="text-sm text-base-content/70">{champion.commanders.join(" + ")}</p>
                     </div>
-                  ))}
+                  </div>
+                ))}
               </div>
 
-              <div class="not-prose overflow-x-auto">
-                <table class="table table-zebra w-full">
-                  <thead>
-                    <tr class="bg-base-200">
-                      <th class="text-center w-16">#</th>
-                      <th>Finalista</th>
-                      <th>Comandante na final</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {edition.finalists.map((finalist) => (
-                      <tr>
-                        <td class="text-center font-medium">{finalist.place}º</td>
-                        <td class="font-medium">{finalist.name}</td>
-                        <td>{finalist.commanders.join(" + ")}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              {edition.otherFinalists.length > 0 && (
+                <>
+                  <h3>Também na final</h3>
+                  <div class="not-prose overflow-x-auto">
+                    <table class="table table-zebra w-full">
+                      <thead>
+                        <tr class="bg-base-200">
+                          <th>Finalista</th>
+                          <th>Comandante na final</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {edition.otherFinalists.map((finalist) => (
+                          <tr>
+                            <td class="font-medium">{finalist.name}</td>
+                            <td>{finalist.commanders.join(" + ")}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
 
               {edition.goalReached.length > 0 && (
                 <p class="flex items-center gap-2">

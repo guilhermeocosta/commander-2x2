@@ -13,8 +13,8 @@ Until 2026 the Hall da Fama was one annual ranking: `leaderboard.json` held a `y
 - Players are still stored as per-season totals. Score, rank and tie-breakers are still computed by `rankPlayers()`.
 - The pot is derived, not stored: the sum of `eventsAttended` across the season's players is the number of entries, times `potPerEntry`.
 - The season's final is an event in `events.json` marked `hallFinal: true` whose date falls inside the season.
-- Results of each closed season (the two champions, the other finalists, the final's commanders, who reached the goal) live in a separate file, `champions.json`, rendered on `/campeoes`. The final has no 1st to 4th placing.
-- The final ranking of each past season stays on the site at `/hall-da-fama/<id>`. That record is permanent and doesn't depend on the ranking data.
+- Results of each closed season (the two champions, the other finalists, the final's commanders, who reached the goal) live in a separate file, `champions.json`, rendered on `/campeoes`. The final has no 1st to 4th placing. That record is permanent: it holds its own names and commanders, and needs only its `season` to stay in `leaderboard.json`, which the build checks.
+- The final ranking of each past season stays on the site at `/hall-da-fama/<id>`.
 
 ## Consequences
 

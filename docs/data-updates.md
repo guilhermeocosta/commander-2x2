@@ -79,7 +79,7 @@ Append:
   "time": "14:00",
   "location": "Medieval Cards - São Paulo",
   "format": "3 rodadas fixas",
-  "entryFee": "R$ 30,00",
+  "entryFee": "R$ 35,00",
   "description": "Torneio regular"
 }
 ```

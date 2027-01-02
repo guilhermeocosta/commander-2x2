@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2027-01-01",
+  "editions": [
+    {
+      "season": "2026",
+      "name": "2026",
+      "finalDate": "2026-12-05",
+      "champions": [
+        { "name": "Guilherme Costa", "commanders": ["Aang, Swift Savior"] },
+        { "name": "Arthur Castro", "commanders": ["Y'shtola, Night's Blessed"] }
+      ],
+      "otherFinalists": [
+        { "name": "Claudio Bonfim", "commanders": ["Commander Spock"] },
+        { "name": "Leandro Castro", "commanders": ["Jace, Multiverse Architect"] }
+      ],
+      "goalReached": []
+    }
+  ]
+}

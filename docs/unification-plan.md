@@ -1,6 +1,6 @@
 # Unification plan: one codebase for the site and the matchmaker
 
-- **Status:** Direction approved by the organizer on 2027-01-02. Phases 0 to 2 are in progress.
+- **Status:** Direction approved by the organizer on 2027-01-02. Phases 1 and 2 are done. Later that day, the organizer moved the switch (phase 3) to before the 2027-01-16 event.
 - **Date:** 2027-01-02
 - **Scope:** step 1, merging the two codebases. Step 2, the UI revamp, is only covered where step 1 affects it.
 
@@ -9,8 +9,7 @@
 - **Stack:** use the matchmaker's (Next.js, React, Postgres). "It has more features" is not the reason; the reasons are in [Stack decision](#stack-decision).
 - **Order:** merge the code first and keep the data where it is. Move the ranking and the calendar to the database afterwards, as a separate phase.
 - **Look:** port the public pages as they are. Redesign only once everything is in one place.
-- **Timing:** nothing merges before the 2027-01-16 event. The domain switch happens between two events.
-- **Ready to start** after January 16. See [Decisions](#decisions).
+- **Timing:** the new app takes over `www.commander2x2.org` in the week of January 4, with a rehearsal by January 10. The January 16 event runs on it, at the same address as before. See [Phase 3](#phase-3-switch-over-before-the-january-16-event).
 
 ## Where we are
 
@@ -79,9 +78,9 @@ src/
 
 Each phase can ship on its own, and the work can stop after any of them.
 
-### Phase 0: before and during the 2027-01-16 event
+### Phase 0: before everything else
 
-Only critical fixes in both repos. The stack decision is [ADR 0005](adr/0005-one-nextjs-codebase.md), superseding 0001 once the domain switches.
+The login limit for the matchmaker's admin, and this plan. The stack decision is [ADR 0005](adr/0005-one-nextjs-codebase.md), superseding 0001 once the domain switches.
 
 ### Phase 1: foundation (about 3 PRs, in the matchmaker repo)
 
@@ -97,17 +96,26 @@ The eight public pages, the past-season pages, the sitemap, `robots.txt`, social
 
 **Done when** each page's text, links and metadata match the Astro version in an automated comparison, and it looks the same on a phone and a desktop.
 
-### Phase 3: switch over (1 or 2 PRs, plus Vercel and DNS)
+### Phase 3: switch over, before the January 16 event
 
-1. Freeze content, then copy the JSON files and rules one last time.
-2. Publish the new home page and `/jogar`, and read the player list from the local file instead of GitHub.
-3. Point `www.commander2x2.org` at the matchmaker's Vercel project.
-4. Redirect `matchmaking.commander2x2.org` to the same paths on `www`.
-5. Rename the repos and archive the old one.
+| When           | What                                                                                                                   | Who       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- | --------- |
+| By Mon, Jan 4  | Code: home page at `/`, event code page at `/jogar`, "Jogar" button, player list read from the local file              | Agent     |
+| Tue, Jan 5     | Content freeze in the old repo, last copy, and the merge into `main`                                                   | Both      |
+| Wed, Jan 6     | Point `www.commander2x2.org` at the new app                                                                            | Organizer |
+| By Sun, Jan 10 | Full rehearsal, with real phones                                                                                       | Organizer |
+| Wed, Jan 13    | Decision: if the rehearsal passed, the event runs on the new app. If not, go back to the version from before the merge | Organizer |
+| Jan 14 to 16   | No merges (D4)                                                                                                         | Both      |
+| After Jan 16   | Redirect `matchmaking.commander2x2.org` to `www`, rename the repos, archive the old one                                | Both      |
 
-**Rollback:** point the domain back at the Astro project, which stays deployed until the next event has gone well.
+**The event keeps its address.** Until after January 16, everything for the event stays on `matchmaking.commander2x2.org`, and the "Jogar" button leads there. A phone is recognized by a cookie that belongs to one address, so a player who joined on one and came back through the other would look like a new player. It also means that undoing the move of `www` doesn't touch the event.
 
-**Done when** a full rehearsal passes on the new domain.
+**Rollback**, in two independent parts:
+
+- **Public site:** point `www` back at the Astro project, which stays deployed until the event has gone well.
+- **Event app:** go back to the deployment from before the merge, in Vercel. This is safe because the unification changes nothing in the database. It also removes the public pages, so point `www` back at Astro first.
+
+**Done when** the rehearsal passes on the new app and the January 16 event has run on it.
 
 ### Phase 4: one source for events and ranking
 
@@ -152,7 +160,7 @@ Made by the organizer on 2027-01-02.
 
 | Risk                                                                    | What we do about it                                                                                             |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| The merge disturbs a live event                                         | Nothing before January 16. Switch only between events, after a rehearsal.                                       |
+| The merge disturbs a live event                                         | The code that runs events is unchanged. Rehearsal by January 10, decision on the 13th, no merges from the 14th. |
 | A database outage takes down the public site                            | Through phase 3, public pages never read the database. In phase 4 they serve a cached copy.                     |
 | The analytics script shares a domain with the admin session             | Keep PostHog off `/admin` and `/e`, and install it as a pinned package instead of loading it from their server. |
 | Content changes in the old repo while pages are being ported            | The Astro repo stays the only place to edit until the freeze. The final copy happens in phase 3.                |
@@ -165,6 +173,6 @@ New features, player accounts, a content editor, changes to the rules or the sco
 
 ## Next steps
 
-1. Run the January 16 event on today's setup.
-2. Phases 1 and 2 are built on the matchmaker's `unify` branch, as steps `P16` onwards in its `docs/plan/`. That branch reaches `main` only after the event.
-3. Prepare the switch (phase 3).
+1. Merge the login limit (matchmaker PR 20) and this plan.
+2. Build the code for phase 3 on the matchmaker's `unify` branch, where phases 1 and 2 already are.
+3. Follow the matchmaker's `docs/domain-switch.md`, the detailed checklist for the dates above.

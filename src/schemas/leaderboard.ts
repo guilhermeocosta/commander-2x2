@@ -28,8 +28,8 @@ export const SeasonSchema = z
     name: z.string(),
     startDate: IsoDate,
     endDate: IsoDate,
-    // Points that earn the guaranteed prize (meta). Absent for seasons without one (2026).
-    goalPoints: z.number().int().positive().optional(),
+    // Events to attend to earn the guaranteed prize (meta). Absent for seasons without one (2026).
+    goalEvents: z.number().int().positive().optional(),
     // Reais set aside from each entry fee for the prize pool (pote). Absent when there's no pool.
     potPerEntry: z.number().int().positive().optional(),
     players: z.array(PlayerSchema).superRefine(uniqueBy("id")),
@@ -76,7 +76,7 @@ export const POINTS = { attendance: 1, win: 3, draw: 1 } as const;
  * How the prize pool (pote) is split, in percent: each of the two champions, each of the two
  * other finalists, and the goal prizes with the raffle. Adds up to 100.
  */
-export const POT_SHARES = { champion: 30, finalist: 15, prizes: 10 } as const;
+export const POT_SHARES = { champion: 25, finalist: 10, prizes: 30 } as const;
 
 /** Entries in a season: every event attended is one paid entry. */
 export function countEntries(players: readonly Player[]): number {

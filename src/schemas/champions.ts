@@ -18,7 +18,7 @@ export const EditionSchema = z
     champions: z.array(FinalistSchema).length(2),
     // The rest of the Top 4 who played the final.
     otherFinalists: z.array(FinalistSchema).max(2).default([]),
-    // Players who reached the season's points goal (meta). Empty for seasons without one.
+    // Players who reached the season's participation goal (meta). Empty for seasons without one.
     goalReached: z.array(z.string()).default([]),
   })
   .refine(

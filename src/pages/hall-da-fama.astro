@@ -66,7 +66,7 @@ const hallFaqItems = [
       "Só joga a final quem estiver no Top 4 e presente ao fim das rodadas do dia. A vaga de quem faltar passa para o próximo jogador presente no ranking.",
   },
   // Pot, goal and raffle questions only apply to seasons that have those rules (from 2027).
-  ...(currentSeason.potPerEntry !== undefined && currentSeason.goalPoints !== undefined
+  ...(currentSeason.potPerEntry !== undefined && currentSeason.goalEvents !== undefined
     ? [
         {
           question: "Como funciona o pote?",
@@ -77,8 +77,8 @@ const hallFaqItems = [
           answer: `${POT_SHARES.champion}% para cada um dos dois campeões, ${POT_SHARES.finalist}% para cada um dos outros dois finalistas e ${POT_SHARES.prizes}% para os brindes da meta e o sorteio.`,
         },
         {
-          question: "O que é a meta de pontos?",
-          answer: `Quem fizer ${currentSeason.goalPoints} pontos no semestre ganha um brinde garantido, pago pelos ${POT_SHARES.prizes}% do pote.`,
+          question: "O que é a meta de participação?",
+          answer: `Quem participar de pelo menos ${currentSeason.goalEvents} dos 6 eventos do semestre ganha um brinde garantido, independentemente dos resultados. Vale também para os finalistas. Os brindes são pagos pelos ${POT_SHARES.prizes}% do pote.`,
         },
         {
           question: "Como funciona o sorteio?",
@@ -179,7 +179,7 @@ const pastSeasons = getPastSeasons(leaderboardData);
 
       <section>
         <h2>Sistema de Pontuação</h2>
-        <ScoringExplanation goalPoints={currentSeason.goalPoints} />
+        <ScoringExplanation goalEvents={currentSeason.goalEvents} />
       </section>
 
       {

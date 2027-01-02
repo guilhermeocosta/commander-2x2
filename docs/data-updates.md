@@ -135,7 +135,7 @@ After the final, add one edition (order doesn't matter):
 - `champions` are the two players with most wins in the final, ties broken by the ranking. The final has no 1st to 4th placing, so neither list has an order that matters.
 - `otherFinalists` is the rest of the Top 4 who played.
 - `commanders` is what each finalist played in the final.
-- `goalReached` lists who reached the season's `goalPoints`. Use `[]` if nobody did.
+- `goalReached` lists who reached the season's `goalEvents`. Use `[]` if nobody did.
 - Final matches don't count for the ranking.
 - Bump `updatedAt`.
 
@@ -149,7 +149,7 @@ After the final, add one edition (order doesn't matter):
      "name": "2027 · 2º semestre",
      "startDate": "2027-07-01",
      "endDate": "2027-12-31",
-     "goalPoints": 35,
+     "goalEvents": 4,
      "potPerEntry": 5,
      "players": []
    }

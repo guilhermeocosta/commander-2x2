@@ -3,11 +3,11 @@ import { Calendar, Trophy, Equal, Info, Gift, Ticket } from "@lucide/astro";
 import { POINTS } from "../schemas/leaderboard";
 
 export interface Props {
-  // The season's points goal (meta). Absent for seasons without one.
-  goalPoints?: number;
+  // Events to attend to reach the season's goal (meta). Absent for seasons without one.
+  goalEvents?: number;
 }
 
-const { goalPoints }: Props = Astro.props;
+const { goalEvents }: Props = Astro.props;
 
 // Full class names so Tailwind can find them.
 const rules = [
@@ -54,16 +54,16 @@ const rules = [
       </div>
 
       {
-        goalPoints && (
+        goalEvents && (
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="flex items-start gap-3 p-4 bg-base-100 rounded-lg">
               <div class="bg-warning/10 p-3 rounded-full">
                 <Gift size={24} class="text-warning" />
               </div>
               <div>
-                <div class="font-bold">Meta: {goalPoints} pontos</div>
+                <div class="font-bold">Meta: {goalEvents} eventos</div>
                 <p class="text-sm text-base-content/70">
-                  Quem fizer {goalPoints} pontos no semestre ganha um brinde garantido.{" "}
+                  Quem participar de {goalEvents} eventos no semestre ganha um brinde garantido.{" "}
                   <span class="badge badge-outline badge-sm">brinde a definir</span>
                 </p>
               </div>
